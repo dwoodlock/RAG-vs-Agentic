@@ -1,0 +1,12 @@
+# Core LangChain packages
+langchain
+langchain-openai
+langchain-chroma
+langchain-community
+langchain-text-splitters
+
+# Database
+chromadb
+
+# PDF Processing
+pypdf
