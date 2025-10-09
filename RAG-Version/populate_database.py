@@ -1,6 +1,7 @@
 import argparse
 import os
 import shutil
+from pathlib import Path
 from langchain_community.document_loaders import PyPDFDirectoryLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain.schema.document import Document
@@ -9,10 +10,12 @@ from langchain_chroma import Chroma
 
 
 CHROMA_PATH = "chroma"
-DATA_PATH = "data"
+DATA_PATH = "../data"
 
 
 def main():
+    # Ensure we're running from the correct directory
+    assert Path("../data").exists(), "Please run the script from the RAG-Version subdirectory"
 
     # Check if the database should be cleared (using the --clear flag).
     parser = argparse.ArgumentParser()

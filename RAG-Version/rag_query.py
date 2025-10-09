@@ -1,4 +1,5 @@
 import argparse
+from pathlib import Path
 from langchain_chroma import Chroma
 from langchain.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
@@ -19,6 +20,9 @@ Answer the question based on the above context: {question}
 
 
 def main():
+    # Ensure we're running from the correct directory
+    assert Path("../data").exists(), "Please run the script from the RAG-Version subdirectory"
+    
     # Create CLI.
     parser = argparse.ArgumentParser()
     parser.add_argument("query_text", type=str, help="The query text.")
