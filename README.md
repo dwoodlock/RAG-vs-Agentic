@@ -23,11 +23,12 @@ A Python project that demonstrates two different approaches to building question
 
 ## 📋 Prerequisites
 
-- Python 3.11+
+- Python 3.11+ or Docker
 - OpenAI API key
-- PDF documents in the `data/` directory
 
 ## 🛠️ Installation
+
+### Option 1: Local Python Installation
 
 1. **Clone the repository**
    ```bash
@@ -55,9 +56,44 @@ A Python project that demonstrates two different approaches to building question
    ```
 
 5. **Set up environment variables**
-   Create a `.env` file in the project root:
+   Set your OpenAI API key as an environment variable:
    ```bash
-   OPENAI_API_KEY=your_openai_api_key_here
+   export OPENAI_API_KEY=your_openai_api_key_here
+   ```
+
+### Option 2: Docker Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd RAG-vs-Agent-github
+   ```
+
+2. **Build the Docker image**
+   ```bash
+   docker build -t rag-vs-agent .
+   ```
+
+3. **Set up environment variables**
+   Set your OpenAI API key as an environment variable:
+   ```bash
+   export OPENAI_API_KEY=your_openai_api_key_here
+   ```
+
+4. **Start the container**
+   ```bash
+   docker run -d -v $(pwd):/usr/src/app -e OPENAI_API_KEY=$OPENAI_API_KEY --name rag-agent-container rag-vs-agent tail -f /dev/null
+   ```
+
+5. **Access the container**
+   ```bash
+   docker exec -it rag-agent-container bash
+   ```
+
+6. **When finished, stop the container**
+   ```bash
+   docker stop rag-agent-container
+   docker rm rag-agent-container
    ```
 
 ## 📚 Usage
@@ -72,6 +108,18 @@ The RAG approach pre-processes documents into a vector database for fast retriev
 
 First, process your PDF documents and create the vector database:
 
+**Local Python:**
+```bash
+# Reset and populate the database (removes existing data)
+cd RAG-Version
+python populate_database.py --reset
+
+# Or update the database with new documents (keeps existing data)
+cd RAG-Version
+python populate_database.py
+```
+
+**Docker (inside container):**
 ```bash
 # Reset and populate the database (removes existing data)
 cd RAG-Version
@@ -86,6 +134,15 @@ python populate_database.py
 
 Ask questions about your documents:
 
+**Local Python:**
+```bash
+cd RAG-Version
+python rag_query.py "How do you get a hotel in monopoly?"
+python rag_query.py "What are the winning conditions in Ticket to Ride?"
+python rag_query.py "How many players can play Chutes and Ladders?"
+```
+
+**Docker (inside container):**
 ```bash
 cd RAG-Version
 python rag_query.py "How do you get a hotel in monopoly?"
@@ -101,6 +158,15 @@ The Agentic approach uses AI tools to search and retrieve information on-demand 
 
 Simply ask questions directly - no database setup required:
 
+**Local Python:**
+```bash
+cd agentic-version1
+python agentic_query.py "How do you get a hotel in monopoly?"
+python agentic_query.py "What are the winning conditions in Ticket to Ride?"
+python agentic_query.py "How many players can play Chutes and Ladders?"
+```
+
+**Docker (inside container):**
 ```bash
 cd agentic-version1
 python agentic_query.py "How do you get a hotel in monopoly?"
@@ -153,6 +219,26 @@ RAG-vs-Agent-github/
 Try these example queries to test both approaches:
 
 ### RAG Approach Examples
+
+**Local Python:**
+```bash
+# Monopoly questions
+cd RAG-Version
+python rag_query.py "What happens when you land on Free Parking?"
+python rag_query.py "How much does a house cost in Monopoly?"
+
+# Ticket to Ride questions  
+cd RAG-Version
+python rag_query.py "How many train cards can you hold?"
+python rag_query.py "What are the different types of routes?"
+
+# General game questions
+cd RAG-Version
+python rag_query.py "Which games are for 2-4 players?"
+python rag_query.py "What is the recommended age for these games?"
+```
+
+**Docker (inside container):**
 ```bash
 # Monopoly questions
 cd RAG-Version
@@ -171,6 +257,26 @@ python rag_query.py "What is the recommended age for these games?"
 ```
 
 ### Agentic Approach Examples
+
+**Local Python:**
+```bash
+# Monopoly questions
+cd agentic-version1
+python agentic_query.py "What happens when you land on Free Parking?"
+python agentic_query.py "How much does a house cost in Monopoly?"
+
+# Ticket to Ride questions  
+cd agentic-version1
+python agentic_query.py "How many train cards can you hold?"
+python agentic_query.py "What are the different types of routes?"
+
+# General game questions
+cd agentic-version1
+python agentic_query.py "Which games are for 2-4 players?"
+python agentic_query.py "What is the recommended age for these games?"
+```
+
+**Docker (inside container):**
 ```bash
 # Monopoly questions
 cd agentic-version1
